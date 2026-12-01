@@ -23,8 +23,16 @@ export const mainNav: NavItem[] = [
     label: "Projects",
     href: "/projects/",
     children: [
-      { label: "Commercial", href: "/projects/commercial/" },
-      { label: "Residential", href: "/projects/residential/" },
+      {
+        label: "Commercial",
+        href: "/projects/commercial/",
+        description: "Completed interiors for offices and business spaces.",
+      },
+      {
+        label: "Residential",
+        href: "/projects/residential/",
+        description: "Completed home interiors across Kolkata.",
+      },
     ],
   },
   // WordPress lives at /blog/ (outside Next.js). Use a plain <a>, not next/link, for this item.

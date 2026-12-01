@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import { Container } from "@/components/layout/Container";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,9 +9,9 @@ export function ProcessSection() {
     <section id="process" aria-labelledby="process-heading" className="py-14 sm:py-20">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="process-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+          <SectionTitle id="process-heading">
             Our Process <span className="font-medium text-ink">— From Idea to Reality</span>
-          </h2>
+          </SectionTitle>
           <p aria-hidden="true" className="-rotate-6 font-script text-2xl leading-none text-teal sm:text-3xl">
             On time. On budget!
           </p>

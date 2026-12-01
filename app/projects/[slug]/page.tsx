@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Container";
@@ -70,7 +71,7 @@ export default async function ProjectPage({ params }: Props) {
         <Section labelledBy="planning-heading">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-wide text-orange-deep">Planning a similar interior</p>
-            <h2 id="planning-heading" className="heading-bar mt-2 text-3xl font-bold text-teal">{development.planning.heading}</h2>
+            <SectionTitle id="planning-heading" size="standard" className="mt-2">{development.planning.heading}</SectionTitle>
             {development.planning.paragraphs.map((paragraph) => (
               <p key={paragraph} className="mt-4 text-ink-muted-strong">{paragraph}</p>
             ))}
@@ -80,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </Section>
         <Section tone="beige" labelledBy="enquiry-heading">
-          <h2 id="enquiry-heading" className="heading-bar text-3xl font-bold text-teal">Planning your own interior?</h2>
+          <SectionTitle id="enquiry-heading" size="standard">Planning your own interior?</SectionTitle>
           <p className="mt-4 text-ink-muted">Tell us about your space and what you want it to do.</p>
           <div className="mt-6"><Button href="/contact/" arrow>Discuss your project</Button></div>
         </Section>
@@ -142,9 +143,9 @@ export default async function ProjectPage({ params }: Props) {
           <div className="grid gap-12 py-14 lg:grid-cols-[1fr_20rem] lg:gap-16">
             <div className="space-y-10">
               <section aria-labelledby="overview-heading">
-                <h2 id="overview-heading" className="heading-bar font-display text-2xl font-bold text-teal sm:text-3xl">
+                <SectionTitle id="overview-heading" size="compact">
                   {illustrative ? "About this type of space" : "Project overview"}
-                </h2>
+                </SectionTitle>
                 <p className="mt-5 text-lg leading-relaxed">{project.overview}</p>
               </section>
 
@@ -241,9 +242,9 @@ export default async function ProjectPage({ params }: Props) {
 
           {related.length > 0 && (
             <section aria-labelledby="related-heading" className="border-t border-line py-14">
-              <h2 id="related-heading" className="heading-bar font-display text-2xl font-bold text-teal sm:text-3xl">
+              <SectionTitle id="related-heading" size="compact">
                 More {categoryLabel[project.category].toLowerCase()} spaces
-              </h2>
+              </SectionTitle>
               <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((p) => (
                   <li key={p.slug}>

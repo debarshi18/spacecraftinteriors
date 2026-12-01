@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Container";
@@ -41,7 +42,7 @@ export function ProjectCategoryPage({ category }: { category: DevelopmentCategor
       <DevelopmentList category={category} />
       {category === "commercial" && (
         <Section tone="beige" labelledBy="portfolio-heading">
-          <h2 id="portfolio-heading" className="heading-bar text-3xl font-bold text-teal">Commercial portfolio and concepts</h2>
+          <SectionTitle id="portfolio-heading" size="standard">Commercial portfolio and concepts</SectionTitle>
           <p className="mt-4 text-ink-muted-strong">Spaces labelled “Illustrative” show design concepts using licensed photography.</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
@@ -52,7 +53,7 @@ export function ProjectCategoryPage({ category }: { category: DevelopmentCategor
       )}
       <Section labelledBy="project-planning">
         <div className="max-w-3xl">
-          <h2 id="project-planning" className="heading-bar text-3xl font-bold text-teal">{guidance.heading}</h2>
+          <SectionTitle id="project-planning" size="standard">{guidance.heading}</SectionTitle>
           {guidance.paragraphs.map((paragraph) => (
             <p key={paragraph} className="mt-4 text-ink-muted-strong">{paragraph}</p>
           ))}

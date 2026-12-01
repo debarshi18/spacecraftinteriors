@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { BadgeCheck, CalendarCheck, ClipboardList, Compass, Hammer, Lightbulb, MapPin, Ruler, ShieldCheck, Sparkles, UserRound, Wallet } from "lucide-react";
@@ -82,9 +83,9 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Not a Reveal: on phones this sits at the first-screen fold and must be fully legible at load. */}
           <div>
-            <h2 id="intro-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+            <SectionTitle id="intro-heading">
               Who we are
-            </h2>
+            </SectionTitle>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink">
               <p>
                 Most businesses only fit out a space every few years, so it&apos;s easy to underestimate how many decisions are
@@ -121,9 +122,9 @@ export default function AboutPage() {
 
       {/* 2. Philosophy */}
       <Section tone="beige" labelledBy="philosophy-heading">
-        <h2 id="philosophy-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+        <SectionTitle id="philosophy-heading">
           Our philosophy
-        </h2>
+        </SectionTitle>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {philosophy.map(({ Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i * 100} className="rounded-[var(--radius-card)] bg-cream p-7 shadow-[var(--shadow-card)]">
@@ -141,9 +142,9 @@ export default function AboutPage() {
       <Section tone="teal" labelledBy="spaces-heading">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <h2 id="spaces-heading" className="heading-bar font-display text-3xl font-bold text-white sm:text-4xl">
+            <SectionTitle id="spaces-heading" tone="white">
               We understand commercial spaces
-            </h2>
+            </SectionTitle>
             <p className="mt-6 text-lg leading-relaxed text-teal-muted">
               A commercial interior is a business tool. It affects how productive your team is, how long customers stay and
               how your brand is remembered. That&apos;s why we design differently for each type of space.
@@ -162,9 +163,9 @@ export default function AboutPage() {
 
       {/* 4. Design approach */}
       <Section labelledBy="approach-heading">
-        <h2 id="approach-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+        <SectionTitle id="approach-heading">
           Our design approach
-        </h2>
+        </SectionTitle>
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {approach.map(({ Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i * 100} className="relative border-t-4 border-yellow pt-6">
@@ -179,9 +180,9 @@ export default function AboutPage() {
 
       {/* 5. Why choose us */}
       <Section tone="beige" labelledBy="why-heading">
-        <h2 id="why-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+        <SectionTitle id="why-heading">
           Why businesses choose Maverick Commercial Interior
-        </h2>
+        </SectionTitle>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map(({ Icon, title, text }) => (
             <li key={title} className="flex gap-4 rounded-[var(--radius-card)] bg-cream p-6">

@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -16,9 +17,9 @@ export function SectionHeading({
 }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-10">
-      <h2 id={id} className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+      <SectionTitle id={id}>
         {children}
-      </h2>
+      </SectionTitle>
       {link && (
         <Link href={link.href} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-orange-deep hover:text-orange-deeper">
           {link.label}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import { servicePath } from "@/data/services";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
@@ -71,9 +72,9 @@ export function WorkspaceBuilder() {
               <Mascot key={pose} pose={pose} animated className="h-auto w-full animate-[fade-in_0.35s_ease]" />
             </div>
             <div>
-              <h2 id="builder-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
+              <SectionTitle id="builder-heading">
                 Build Your Workspace
-              </h2>
+              </SectionTitle>
               <p className="mt-5 text-ink-muted-strong">
                 Answer three quick questions and we&apos;ll show you spaces like yours — then send your answers straight to our
                 team.

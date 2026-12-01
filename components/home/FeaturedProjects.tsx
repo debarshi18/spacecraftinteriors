@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 import { Container } from "@/components/layout/Container";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CategoryFilter, type FilterValue } from "@/components/projects/CategoryFilter";
-import { SectionHeading } from "./SectionHeading";
+import { SectionHeading } from "@/components/layout/SectionHeading";
 
 const MAX_CARDS = 4;
 

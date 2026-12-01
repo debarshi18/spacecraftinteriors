@@ -1,3 +1,4 @@
+import { SectionTitle } from "@/components/layout/SectionTitle";
 import Link from "next/link";
 import { Section } from "@/components/layout/Container";
 import { developmentCategoryLabels, developments, type DevelopmentCategory } from "@/data/developments";
@@ -6,9 +7,9 @@ export function DevelopmentList({ category }: { category: DevelopmentCategory })
   const heading = `${category}-developments`;
   return (
     <Section labelledBy={heading}>
-      <h2 id={heading} className="heading-bar text-3xl font-bold text-teal">
+      <SectionTitle id={heading} size="standard">
         Completed {developmentCategoryLabels[category].toLowerCase()} interiors
-      </h2>
+      </SectionTitle>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {developments.filter((project) => project.category === category).map((project) => (
           <li key={project.slug}>
