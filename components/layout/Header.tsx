@@ -62,7 +62,7 @@ export function Header() {
       >
         <BrandMark />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) =>
               item.children ? (
@@ -82,7 +82,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 lg:block">
+        <div className="hidden shrink-0 xl:block">
           <Button href={consultationCta.href} arrow>
             {consultationCta.label}
           </Button>
@@ -90,7 +90,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full text-teal hover:bg-beige lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full text-teal hover:bg-beige xl:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen(true)}
@@ -213,6 +213,12 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
 
   useEffect(() => {
     if (!open) return;
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const onResize = () => {
+      if (desktop.matches) onClose();
+    };
+    desktop.addEventListener("change", onResize);
+
     const panel = panelRef.current;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
@@ -235,6 +241,7 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
     };
     document.addEventListener("keydown", onKey);
     return () => {
+      desktop.removeEventListener("change", onResize);
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
       previouslyFocused?.focus();
@@ -242,7 +249,7 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
   }, [open, onClose]);
 
   return (
-    <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`fixed inset-0 z-50 xl:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
       <div
         className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={onClose}
