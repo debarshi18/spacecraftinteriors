@@ -13,13 +13,21 @@ export const mainNav: NavItem[] = [
   {
     label: "Services",
     href: "/services/",
-    children: featuredServices.map((s) => ({
+    children: [...featuredServices.map((s) => ({
       label: s.title,
       href: servicePath(s.id),
       description: s.blurb,
-    })),
+    })), { label: "All services", href: "/services/" }],
   },
-  { label: "Projects", href: "/projects/" },
+  {
+    label: "Projects",
+    href: "/projects/",
+    children: [
+      { label: "All Projects", href: "/projects/" },
+      { label: "Commercial", href: "/projects/commercial/" },
+      { label: "Residential", href: "/projects/residential/" },
+    ],
+  },
   // WordPress lives at /blog/ (outside Next.js). Use a plain <a>, not next/link, for this item.
   ...(siteConfig.features.blog ? [{ label: "Blog", href: "/blog/" }] : []),
   { label: "Contact", href: "/contact/" },

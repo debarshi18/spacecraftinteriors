@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/projects",
+      "has": [{ "type": "query", "key": "category", "value": "commercial" }],
+      "destination": "/projects/commercial/",
+      "statusCode": 301
+    }
+  ]
+}

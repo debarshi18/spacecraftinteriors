@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { projectCategories, type ProjectCategory } from "@/data/projects";
 
 export type FilterValue = ProjectCategory | "all";
@@ -20,6 +21,11 @@ export function CategoryFilter({
       <ul className="flex w-max gap-2">
         {projectCategories.map((c) => (
           <li key={c.id}>
+            {c.id === "commercial" ? (
+              <Link href="/projects/commercial/" className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-teal hover:text-teal">
+                {c.label}
+              </Link>
+            ) : (
             <button
               type="button"
               aria-pressed={value === c.id}
@@ -29,6 +35,7 @@ export function CategoryFilter({
             >
               {c.label}
             </button>
+            )}
           </li>
         ))}
       </ul>

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
-import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav, consultationCta, type NavItem } from "@/data/navigation";
 import { BrandMark } from "./BrandMark";
 import { Button } from "@/components/ui/Button";
@@ -109,6 +109,10 @@ export function Header() {
 
 function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const menuId = useId();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const wrapRef = useRef<HTMLLIElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -117,8 +121,8 @@ function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       // If focus is inside the menu, send it back to the toggle so it isn't lost in a hidden element.
-      if (wrapRef.current?.querySelector("#services-menu")?.contains(document.activeElement)) {
-        wrapRef.current.querySelector<HTMLElement>('button[aria-controls="services-menu"]')?.focus();
+      if (menuRef.current?.contains(document.activeElement)) {
+        toggleRef.current?.focus();
       }
       setOpen(false);
     };
@@ -146,7 +150,7 @@ function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
       onKeyDown={(e) => {
         // Optional arrow-key support (disclosure navigation pattern): Down/Up move through the links.
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-        const links = [...(wrapRef.current?.querySelectorAll<HTMLElement>("#services-menu a") ?? [])];
+        const links = [...(menuRef.current?.querySelectorAll<HTMLElement>("a") ?? [])];
         const i = links.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         if (!open) setOpen(true);
@@ -166,7 +170,8 @@ function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
         <button
           type="button"
           aria-expanded={open}
-          aria-controls="services-menu"
+          ref={toggleRef}
+          aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
           className="rounded-md p-1.5 text-ink hover:text-orange-deep"
         >
@@ -175,15 +180,17 @@ function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
         </button>
       </div>
       <div
-        id="services-menu"
+        ref={menuRef}
+        id={menuId}
         hidden={!open}
         className="absolute top-full left-1/2 w-80 -translate-x-1/2 pt-3"
       >
         <ul className="rounded-[var(--radius-card)] border border-line bg-white p-2 shadow-[var(--shadow-card-hover)]">
-          {item.children!.map((child) => (
+          {item.children?.map((child) => (
             <li key={child.href}>
               <Link
                 href={child.href}
+                aria-current={child.href === pathname ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className="group flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-cream"
               >
@@ -195,15 +202,6 @@ function DesktopDropdown({ item, active }: { item: NavItem; active: boolean }) {
               </Link>
             </li>
           ))}
-          <li className="mt-1 border-t border-line pt-1">
-            <Link
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-orange-deep hover:bg-cream"
-            >
-              All services <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </li>
         </ul>
       </div>
     </li>
@@ -285,10 +283,11 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
                 </NavLink>
                 {item.children && (
                   <ul className="mt-1 mb-2 ml-4 space-y-0.5 border-l-2 border-yellow pl-3">
-                    {item.children.map((child) => (
+                    {item.children.filter((child) => child.href !== item.href || item.href === "/projects/").map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
+                          aria-current={child.href === pathname ? "page" : undefined}
                           onClick={onClose}
                           className="flex min-h-11 items-center rounded-lg px-3 text-[0.95rem] text-ink-muted hover:bg-beige hover:text-ink"
                         >

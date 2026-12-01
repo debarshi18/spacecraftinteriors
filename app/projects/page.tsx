@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { DevelopmentList } from "@/components/projects/DevelopmentList";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Info } from "lucide-react";
@@ -30,6 +32,12 @@ export default function ProjectsPage() {
         pose="celebrate"
       />
 
+      <nav aria-label="Project categories" className="mx-auto flex max-w-7xl flex-wrap gap-3 px-4 pt-12 sm:px-6 lg:px-8">
+        <Link href="/projects/commercial/" className="rounded-full border border-teal px-5 py-2 font-semibold text-teal">Commercial</Link>
+        <Link href="/projects/residential/" className="rounded-full border border-teal px-5 py-2 font-semibold text-teal">Residential</Link>
+      </nav>
+      <DevelopmentList category="commercial" />
+      <DevelopmentList category="residential" />
       <Section labelledBy="gallery-heading">
         <h2 id="gallery-heading" className="sr-only">
           Project gallery

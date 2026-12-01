@@ -10,7 +10,7 @@ export const dynamic = "force-static";
  * The WordPress blog at /blog/ publishes its own sitemap, referenced from robots.txt.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/about/", "/services/", "/projects/", "/contact/"];
+  const pages = ["/", "/about/", "/services/", "/projects/", "/projects/commercial/", "/projects/residential/", "/contact/"];
   const verifiedProjects = projects.filter((p) => p.status === "verified").map((p) => `/projects/${p.slug}/`);
   const services = serviceDetails.map(({ id }) => servicePath(id));
   return [...pages, ...services, ...verifiedProjects].map((path) => ({ url: absoluteUrl(path) }));

@@ -1,3 +1,6 @@
+import { PageHero } from "@/components/layout/PageHero";
+import { Section } from "@/components/layout/Container";
+import { developments, developmentCategoryLabels } from "@/data/developments";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Layers } from "lucide-react";
@@ -16,11 +19,22 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return [...projects, ...developments].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = getProject((await params).slug);
+  const { slug } = await params;
+  const development = developments.find((item) => item.slug === slug);
+  const project = getProject(slug);
+  if (development) {
+    return pageMetadata({
+      title: `Interiors at ${development.name}`,
+      description: `A completed ${development.category} interior by Maverick Commercial Interior at ${development.name}${development.locality ? `, ${development.locality}` : ""}.`,
+      path: `/projects/${slug}/`,
+      // Publish the project reference while approved photography and scope are gathered.
+      noindex: true,
+    });
+  }
   if (!project) return {};
   const illustrative = project.status === "illustrative";
   const description = `${project.summary} ${project.overview}`;
@@ -35,7 +49,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const project = getProject((await params).slug);
+  const { slug } = await params;
+  const development = developments.find((item) => item.slug === slug);
+  const project = getProject(slug);
+  if (development) {
+    const label = developmentCategoryLabels[development.category];
+    return (
+      <>
+        <PageHero
+          crumbs={[
+            { label: "Home", href: "/" },
+            { label: "Projects", href: "/projects/" },
+            { label, href: `/projects/${development.category}/` },
+            { label: development.name, href: `/projects/${slug}/` },
+          ]}
+          title={development.name}
+          intro={`A completed ${development.category} interior by Maverick Commercial Interior${development.locality ? ` in ${development.locality}` : ""}.`}
+        />
+        <Section labelledBy="enquiry-heading">
+          <h2 id="enquiry-heading" className="heading-bar text-3xl font-bold text-teal">Planning your own interior?</h2>
+          <p className="mt-4 text-ink-muted">Tell us about your space and what you want it to do.</p>
+          <div className="mt-6"><Button href="/contact/" arrow>Discuss your project</Button></div>
+        </Section>
+      </>
+    );
+  }
   if (!project) notFound();
 
   const illustrative = project.status === "illustrative";
