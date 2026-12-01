@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,16 +9,26 @@ import { defaultOgImage } from "@/lib/seo";
 import { siteSchema } from "@/lib/schema";
 import "./globals.css";
 
-// Self-hosted at build time by next/font — no request to Google from the visitor's browser.
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Latin WOFF2 files from Fontsource 5.3.0, with their OFL licenses in ./fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
   display: "swap",
 });
-// Decorative script for small notes only — not preloaded, so it never competes with the hero image.
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "600", display: "swap", preload: false });
+const outfit = localFont({
+  src: "./fonts/outfit-latin-wght-normal.woff2",
+  variable: "--font-outfit",
+  weight: "100 900",
+  display: "swap",
+});
+const caveat = localFont({
+  src: "./fonts/caveat-latin-600-normal.woff2",
+  variable: "--font-caveat",
+  weight: "600",
+  display: "swap",
+  preload: false,
+});
 
 // Defaults only. Each page sets its own title, description, canonical and share tags via lib/seo.ts.
 export const metadata: Metadata = {
