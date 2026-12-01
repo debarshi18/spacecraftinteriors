@@ -10,7 +10,7 @@ import { siteConfig, isDev } from "@/data/site-config";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Our Kolkata Interior Designers",
   description:
-    "Book a free consultation with SpaceCraft Interiors. Tell us about your office, retail, showroom or café project in Kolkata and our team will get back to you.",
+    "Book a free consultation with Maverick Commercial Interior. Tell us about your office, retail, showroom or café project in Kolkata and our team will get back to you.",
   path: "/contact/",
 });
 
@@ -22,7 +22,7 @@ const nextSteps = [
 
 export default function ContactPage() {
   const { phone, whatsapp, email, address, mapEmbedUrl, hours } = siteConfig.contact;
-  const waText = encodeURIComponent("Hello SpaceCraft Interiors, I'd like to discuss an interior project.");
+  const waText = encodeURIComponent("Hello Maverick Commercial Interior, I'd like to discuss an interior project.");
 
   return (
     <>

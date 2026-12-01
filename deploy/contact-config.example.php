@@ -14,11 +14,11 @@
 return [
     // Where enquiries are delivered.
     'to_email' => 'CHANGE_ME@officeinteriordesignerkolkata.com',
-    'to_name' => 'SpaceCraft Interiors',
+    'to_name' => 'Maverick Commercial Interior',
 
     // Sender. With Hostinger SMTP this MUST be the same mailbox as smtp.username.
     'from_email' => 'CHANGE_ME@officeinteriordesignerkolkata.com',
-    'from_name' => 'SpaceCraft Website',
+    'from_name' => 'Maverick Commercial Interior Website',
 
     // Authenticated SMTP (recommended — far better deliverability than PHP mail()).
     // Hostinger: hPanel → Emails → create the mailbox, then use its address and password here.

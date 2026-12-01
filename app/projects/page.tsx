@@ -37,7 +37,7 @@ export default function ProjectsPage() {
         <p className="mb-8 flex max-w-3xl items-start gap-2 rounded-xl bg-beige p-4 text-sm text-ink-muted-strong">
           <Info className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden="true" />
           Our project photography is being prepared. Until then, spaces marked “Illustrative” use licensed photographs to
-          show the types of interiors we design — they are not presented as completed SpaceCraft projects.
+          show the types of interiors we design — they are not presented as completed Maverick Commercial Interior projects.
         </p>
         <ProjectGallery />
       </Section>

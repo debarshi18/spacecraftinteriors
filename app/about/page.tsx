@@ -11,10 +11,10 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { isDev } from "@/data/site-config";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About SpaceCraft Interiors | Commercial Interior Design Kolkata",
+  title: "About Maverick Commercial Interior | Commercial Interior Design Kolkata",
   absoluteTitle: true,
   description:
-    "SpaceCraft Interiors is a Kolkata commercial interior design company creating offices, retail stores, showrooms and cafés that work as well as they look.",
+    "Maverick Commercial Interior is a Kolkata commercial interior design company creating offices, retail stores, showrooms and cafés that work as well as they look.",
   path: "/about/",
 });
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
             Designing Better Spaces <span className="text-yellow">for Better Businesses.</span>
           </>
         }
-        intro="SpaceCraft Interiors is a Kolkata-based commercial interior design and turnkey execution company. We design offices, retail stores, showrooms and cafés that look good, work hard and are delivered properly."
+        intro="Maverick Commercial Interior is a Kolkata-based commercial interior design and turnkey execution company. We design offices, retail stores, showrooms and cafés that look good, work hard and are delivered properly."
         pose="blueprint"
         note="Hello there!"
       />
@@ -180,7 +180,7 @@ export default function AboutPage() {
       {/* 5. Why choose us */}
       <Section tone="beige" labelledBy="why-heading">
         <h2 id="why-heading" className="heading-bar font-display text-3xl font-bold text-teal sm:text-4xl">
-          Why businesses choose SpaceCraft
+          Why businesses choose Maverick Commercial Interior
         </h2>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map(({ Icon, title, text }) => (

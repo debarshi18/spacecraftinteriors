@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: Props) {
             />
             {illustrative && (
               <figcaption className="mt-3 text-sm text-ink-muted">
-                Illustrative image: a licensed photograph showing this type of space — not a completed SpaceCraft project.
+                Illustrative image: a licensed photograph showing this type of space — not a completed Maverick Commercial Interior project.
               </figcaption>
             )}
           </figure>

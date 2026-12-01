@@ -21,7 +21,7 @@ export function ProjectCard({ project, sizes }: { project: Project; sizes: strin
           {project.status === "illustrative" && (
             <span
               className="absolute top-3 left-3 rounded-full bg-ink/80 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-white backdrop-blur-sm"
-              title="Licensed stock image showing the type of space we design — not a completed SpaceCraft project"
+              title="Licensed stock image showing the type of space we design — not a completed Maverick Commercial Interior project"
             >
               Illustrative
             </span>

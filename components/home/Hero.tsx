@@ -103,7 +103,7 @@ export function Hero() {
         {/* Mascot + note on desktop, positioned over the seam between text and photo */}
         <div className="pointer-events-none relative hidden lg:block">
           <ScriptNote className="absolute top-2 left-[34%] -rotate-12 text-[2rem]" />
-          <Mascot pose="point" animated title="SpaceCraft builder mascot pointing at a finished office" className="absolute -bottom-14 -left-20 h-[100%] w-auto" />
+          <Mascot pose="point" title="Maverick Commercial Interior builder mascot pointing at a finished office" className="absolute -bottom-14 -left-20 h-[100%] w-auto" />
         </div>
 
         {/* Mobile/tablet: photo card with mascot */}
@@ -113,7 +113,7 @@ export function Hero() {
             <ResponsiveImage {...heroPhoto} priority sizes="(min-width: 1024px) 1px, 100vw" className="aspect-[4/3] w-full object-cover" />
             <ScriptNote className="absolute top-4 right-4 rotate-[-8deg] text-2xl sm:text-3xl" />
           </div>
-          <Mascot pose="point" animated title="SpaceCraft builder mascot pointing at a finished office" className="absolute -bottom-8 -left-3 h-[72%] max-h-72 w-auto sm:h-[78%]" />
+          <Mascot pose="point" title="Maverick Commercial Interior builder mascot pointing at a finished office" className="absolute -bottom-8 -left-3 h-[72%] max-h-72 w-auto sm:h-[78%]" />
         </div>
 
         <ul className="mt-14 grid grid-cols-2 gap-3 sm:hidden">

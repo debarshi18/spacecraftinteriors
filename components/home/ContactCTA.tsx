@@ -41,7 +41,7 @@ export function ContactCTA() {
               <br />
               Our Build!
             </p>
-            <Mascot pose="drawing" animated className="h-auto w-full" />
+            <Mascot pose="drawing" className="h-auto w-full" />
           </div>
 
           <div className="relative mt-8 flex flex-col gap-4 lg:mt-0 lg:items-start lg:pl-6">

@@ -36,7 +36,7 @@ export function PageHero({
             {note && (
               <p className="absolute -top-4 -left-24 -rotate-12 font-script text-2xl leading-none text-yellow">{note}</p>
             )}
-            <Mascot pose={pose} animated className="-mb-16 h-64 w-auto" />
+            <Mascot pose={pose} className="-mb-16 h-64 w-auto" />
           </div>
         )}
       </div>

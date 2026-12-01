@@ -1,5 +1,5 @@
 /**
- * The SpaceCraft builder mascot — an original character drawn as a modular SVG rig.
+ * The Maverick Commercial Interior builder mascot — an original character drawn as a modular SVG rig.
  *
  * Every pose shares the same head, helmet, torso, belt, legs and boots (so proportions and
  * colours can never drift between sections); only the arms, eyes and props change per pose.

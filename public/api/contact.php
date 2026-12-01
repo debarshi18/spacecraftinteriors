@@ -1,6 +1,6 @@
 <?php
 /**
- * SpaceCraft Interiors — enquiry form endpoint (POST /api/contact.php).
+ * Maverick Commercial Interior — enquiry form endpoint (POST /api/contact.php).
  *
  * Deployed with the static site into public_html/api/. All secrets live in a config file
  * OUTSIDE public_html (see deploy/contact-config.example.php and docs/DEPLOYMENT-HOSTINGER.md).
@@ -270,7 +270,7 @@ function format_address(string $email, string $name = ''): string
 
 function build_body(array $d): string
 {
-    $lines = ['New enquiry from the SpaceCraft Interiors website', str_repeat('=', 50), ''];
+    $lines = ['New enquiry from the Maverick Commercial Interior website', str_repeat('=', 50), ''];
     foreach (FIELD_LABELS as $field => $label) {
         if ($field === 'message') continue;
         $value = $field === 'projectType' ? PROJECT_TYPES[$d[$field]] : $d[$field];

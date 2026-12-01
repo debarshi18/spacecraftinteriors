@@ -262,7 +262,7 @@ function Result({
           {matches.some((p) => p.status === "illustrative") && (
             <p className="mt-3 flex items-start gap-2 text-xs text-ink-muted">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-              Illustrative images show the type of space, not completed SpaceCraft projects.
+              Illustrative images show the type of space, not completed Maverick Commercial Interior projects.
             </p>
           )}
         </>

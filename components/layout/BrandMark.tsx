@@ -9,6 +9,7 @@ export function BrandMark({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const name = tone === "dark" ? "text-teal" : "text-white";
   const sub = tone === "dark" ? "text-ink-muted" : "text-teal-muted";
   // Wordmark accent: deep orange on cream, brand orange on teal (both ≥3:1 for large text)
+  const [wordmark, ...descriptor] = siteConfig.name.split(" ");
   const accent = tone === "dark" ? "text-orange-deep" : "text-orange";
 
   return (
@@ -17,9 +18,9 @@ export function BrandMark({ tone = "dark" }: { tone?: "dark" | "light" }) {
       <BuildingIcon className="h-10 w-9 shrink-0 sm:h-11 sm:w-10" />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[1.45rem] font-extrabold tracking-tight sm:text-[1.6rem] ${name}`}>
-          Space<span className={accent}>Craft</span>
+          <span className={accent}>{wordmark}</span>
         </span>
-        <span className={`mt-0.5 font-display text-[0.8rem] font-medium tracking-[0.32em] ${name}`}>Interiors</span>
+        <span className={`mt-0.5 font-display text-[0.8rem] font-medium tracking-wide ${name}`}>{descriptor.join(" ")}</span>
         <span aria-hidden="true" className={`mt-1 hidden whitespace-nowrap text-[0.55rem] font-semibold tracking-[0.16em] uppercase sm:block ${sub}`}>
           {siteConfig.tagline}
         </span>

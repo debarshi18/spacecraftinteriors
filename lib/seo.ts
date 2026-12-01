@@ -6,7 +6,7 @@ export const defaultOgImage = {
   url: "/og/spacecraft-interiors.jpg",
   width: 1200,
   height: 630,
-  alt: "SpaceCraft Interiors — office, retail and commercial interior design in Kolkata",
+  alt: "Maverick Commercial Interior — office, retail and commercial interior design in Kolkata",
 };
 
 /** Absolute URL for a site path, e.g. absoluteUrl("/about/"). */
@@ -27,7 +27,7 @@ export function pageMetadata({
   description: string;
   /** Site path with trailing slash, e.g. "/about/" */
   path: string;
-  /** Use `title` as-is instead of appending " | SpaceCraft Interiors" */
+  /** Use `title` as-is instead of appending " | Maverick Commercial Interior" */
   absoluteTitle?: boolean;
   noindex?: boolean;
 }): Metadata {

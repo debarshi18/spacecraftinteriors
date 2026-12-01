@@ -10,7 +10,7 @@ const icons = [Star, UsersRound, Handshake, Cog];
  */
 export function TrustBar() {
   return (
-    <section aria-label="Why SpaceCraft" className="relative z-10 -mt-6 sm:-mt-8">
+    <section aria-label="Why Maverick Commercial Interior" className="relative z-10 -mt-6 sm:-mt-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ul className="grid grid-cols-2 gap-y-6 rounded-[var(--radius-panel)] border border-line bg-white px-4 py-6 shadow-[var(--shadow-card)] sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-line lg:py-7">
           {siteConfig.stats.map((stat, i) => {

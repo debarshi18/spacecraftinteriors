@@ -6,7 +6,7 @@ import type { PhotoName } from "./images.generated";
  * HONESTY RULE: `status: "illustrative"` entries use licensed stock photography to show the
  * kind of space we design. They carry no client, location or area, display an
  * "Illustrative" badge, and are excluded from the sitemap and structured data.
- * Only `status: "verified"` entries may describe real, completed SpaceCraft work.
+ * Only `status: "verified"` entries may describe real, completed Maverick Commercial Interior work.
  */
 
 export type ProjectCategory = "office" | "retail" | "restaurant" | "commercial";

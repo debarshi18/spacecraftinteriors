@@ -12,12 +12,11 @@ const base =
   "focus-visible:outline-offset-4 min-h-11";
 
 const variants: Record<Variant, string> = {
-  // Deeper orange keeps white text at 4.97:1 (see docs/PHASE-1-PLAN.md §2)
+  // Deeper orange keeps white button labels readable.
   primary:
-    "bg-orange-deep text-white shadow-[var(--shadow-cta)] hover:bg-orange-deeper " +
-    "hover:shadow-[0_14px_28px_-12px_rgb(196_70_0/0.7)]",
+    "bg-orange-deep text-white shadow-[var(--shadow-cta)] hover:bg-orange-deeper",
   "outline-light": "border-2 border-white/70 text-white hover:bg-white hover:text-teal",
-  "outline-dark": "border-2 border-teal text-teal hover:bg-teal hover:text-white",
+  "outline-dark": "border-2 border-teal text-teal hover:bg-teal-secondary hover:text-white",
   "ghost-light": "text-white hover:text-yellow",
 };
 

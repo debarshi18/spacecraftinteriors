@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 /*
- * SpaceCraft Interiors design tokens.
+ * Maverick Commercial Interior design tokens.
  * Every colour in the UI comes from here — use the Tailwind utilities (bg-teal, text-orange-deep, …)
  * or var(--color-*) in SVG. Contrast pairings are verified by scripts/check-contrast.mjs.
  */
 @theme static {
   /* Brand */
-  --color-teal: #0f4c43; /* primary: hero, footer, dark panels */
-  --color-teal-dark: #0a3a33; /* footer bottom bar, pressed states */
-  --color-teal-muted: #d7e4e1; /* secondary text on teal */
-  --color-orange: #ff6a00; /* brand orange: icons, highlights, illustration — never behind white text */
-  --color-orange-deep: #c44600; /* button fills + orange links (4.97:1 with white) */
-  --color-orange-deeper: #a93c00; /* button hover/pressed */
-  --color-yellow: #ffc857; /* accents, badges, highlighted heading words */
+  --color-teal: #123f40; /* primary: hero, footer, dark panels */
+  --color-teal-secondary: #176b68; /* interactive teal */
+  --color-teal-dark: #0e3233; /* footer bottom bar, pressed states */
+  --color-teal-muted: #d5e4e0; /* secondary text on teal */
+  --color-orange: #d97732; /* brand orange: icons, highlights, illustration — never behind white text */
+  --color-orange-deep: #a54a16; /* button fills + orange links (5.85:1 with white) */
+  --color-orange-deeper: #85390f; /* button hover/pressed */
+  --color-focus: #c66a35; /* visible outline on both dark and light surfaces */
+  --color-yellow: #e5b65c; /* accents, badges, highlighted heading words */
 
   /* Neutrals */
-  --color-cream: #fff9f1; /* page background */
-  --color-beige: #f2e8d9; /* alternating sections, CTA band */
-  --color-line: #e5e7eb; /* borders, dividers */
-  --color-ink: #1f2937; /* primary text */
-  --color-ink-muted: #6b7280; /* secondary text on cream/white */
-  --color-ink-muted-strong: #565d6a; /* secondary text on beige */
+  --color-cream: #faf7f0; /* page background */
+  --color-beige: #f0ece4; /* alternating sections, CTA band */
+  --color-line: #ded9d0; /* borders, dividers */
+  --color-ink: #202b2b; /* primary text */
+  --color-ink-muted: #626d6a; /* secondary text on cream/white */
+  --color-ink-muted-strong: #505c59; /* secondary text on beige */
 
   /* Typography (variables injected by next/font in app/layout.tsx) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -29,12 +31,12 @@
   --font-script: var(--font-caveat), "Comic Sans MS", cursive;
 
   /* Shape */
-  --radius-card: 1rem;
-  --radius-panel: 1.75rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1.125rem;
 
-  --shadow-card: 0 1px 2px rgb(31 41 55 / 0.06), 0 8px 24px -12px rgb(31 41 55 / 0.18);
-  --shadow-card-hover: 0 2px 4px rgb(31 41 55 / 0.06), 0 18px 40px -16px rgb(31 41 55 / 0.28);
-  --shadow-cta: 0 10px 24px -10px rgb(196 70 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(32 43 43 / 0.06), 0 8px 24px -12px rgb(32 43 43 / 0.18);
+  --shadow-card-hover: 0 2px 4px rgb(32 43 43 / 0.06), 0 18px 40px -16px rgb(32 43 43 / 0.28);
+  --shadow-cta: 0 10px 24px -10px rgb(165 74 22 / 0.55);
 
 }
 
@@ -67,7 +69,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-orange);
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 0.25rem;
   }

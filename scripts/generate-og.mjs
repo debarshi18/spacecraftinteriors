@@ -36,8 +36,8 @@ const overlay = `
   <rect width="${W}" height="${H}" fill="url(#fade)"/>
 
   <g transform="translate(72 66) scale(1.5)">${iconInner}</g>
-  <text x="156" y="124" font-family="${font}" font-size="38" font-weight="700" fill="#ffffff">Space<tspan fill="${yellow}">Craft</tspan></text>
-  <text x="158" y="152" font-family="${font}" font-size="18" font-weight="600" letter-spacing="5" fill="#d7e4e1">INTERIORS</text>
+  <text x="156" y="124" font-family="${font}" font-size="38" font-weight="700" fill="${yellow}">Maverick</text>
+  <text x="158" y="152" font-family="${font}" font-size="18" font-weight="600" letter-spacing="2" fill="#d7e4e1">Commercial Interior</text>
 
   <text x="72" y="272" font-family="${font}" font-size="68" font-weight="800" fill="#ffffff">Office Interior</text>
   <text x="72" y="350" font-family="${font}" font-size="68" font-weight="800" fill="#ffffff">Designer in <tspan fill="${yellow}">Kolkata</tspan></text>

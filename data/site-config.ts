@@ -14,13 +14,13 @@ export type Stat = {
 };
 
 export const siteConfig = {
-  name: "SpaceCraft Interiors",
+  name: "Maverick Commercial Interior",
   legalName: null as string | null,
   tagline: "Office · Retail · Commercial · Kolkata",
   url: "https://officeinteriordesignerkolkata.com",
-  defaultTitle: "Office Interior Designer Kolkata | Space Craft Interiors",
+  defaultTitle: "Office Interior Designer Kolkata | Maverick Commercial Interior",
   description:
-    "Transform your workspace with SpaceCraft Interiors, Kolkata. Expert office interiors, retail showrooms, shops and commercial interior design with end-to-end execution. Book a consultation today.",
+    "Transform your workspace with Maverick Commercial Interior, Kolkata. Expert office interiors, retail showrooms, shops and commercial interior design with end-to-end execution. Book a consultation today.",
   shortDescription:
     "Office, retail and commercial interior design with turnkey execution, based in Kolkata.",
   locale: "en_IN",
