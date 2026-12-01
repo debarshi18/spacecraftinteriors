@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Commercial Interior Projects in Kolkata",
   path: "/projects/commercial/",
-  description: "Explore completed commercial interior projects by Maverick Commercial Interior at developments around Kolkata.",
+  description: "Browse completed commercial interiors across Kolkata and get practical guidance on planning an office, retail or showroom fit-out.",
 });
 
 export default function Page() {

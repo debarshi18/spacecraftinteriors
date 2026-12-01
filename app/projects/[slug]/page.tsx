@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Container";
 import { developments, developmentCategoryLabels } from "@/data/developments";
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (development) {
     return pageMetadata({
-      title: `Interiors at ${development.name}`,
-      description: `A completed ${development.category} interior by Maverick Commercial Interior at ${development.name}${development.locality ? `, ${development.locality}` : ""}.`,
+      title: `${developmentCategoryLabels[development.category]} Interiors at ${development.name}`,
+      description: `Explore Maverick’s completed ${development.category} interior at ${development.name}${development.locality ? ` in ${development.locality}` : ""}. Planning guide: ${development.planning.heading.toLowerCase()}.`,
       path: `/projects/${slug}/`,
       // Publish the project reference while approved photography and scope are gathered.
       noindex: true,
@@ -63,10 +64,22 @@ export default async function ProjectPage({ params }: Props) {
             { label, href: `/projects/${development.category}/` },
             { label: development.name, href: `/projects/${slug}/` },
           ]}
-          title={development.name}
+          title={`${label} Interiors at ${development.name}`}
           intro={`A completed ${development.category} interior by Maverick Commercial Interior${development.locality ? ` in ${development.locality}` : ""}.`}
         />
-        <Section labelledBy="enquiry-heading">
+        <Section labelledBy="planning-heading">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-wide text-orange-deep">Planning a similar interior</p>
+            <h2 id="planning-heading" className="heading-bar mt-2 text-3xl font-bold text-teal">{development.planning.heading}</h2>
+            {development.planning.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 text-ink-muted-strong">{paragraph}</p>
+            ))}
+            <Link href={`/projects/${development.category}/`} className="mt-6 inline-block font-semibold text-teal underline underline-offset-4">
+              Explore more {development.category} interior projects
+            </Link>
+          </div>
+        </Section>
+        <Section tone="beige" labelledBy="enquiry-heading">
           <h2 id="enquiry-heading" className="heading-bar text-3xl font-bold text-teal">Planning your own interior?</h2>
           <p className="mt-4 text-ink-muted">Tell us about your space and what you want it to do.</p>
           <div className="mt-6"><Button href="/contact/" arrow>Discuss your project</Button></div>
