@@ -56,13 +56,13 @@ export function Header() {
         Skip to content
       </a>
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 transition-[padding] duration-300 sm:px-6 lg:px-8 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 transition-[padding] duration-300 sm:px-6 md:max-lg:flex-wrap md:max-lg:gap-y-2 md:max-lg:[&>a:first-child]:basis-full lg:gap-3 lg:px-4 xl:gap-6 xl:px-8 ${
           scrolled ? "py-2.5" : "py-3.5 lg:py-4"
         }`}
       >
         <BrandMark />
 
-        <nav aria-label="Main" className="hidden xl:block">
+        <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) =>
               item.children ? (
@@ -82,7 +82,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 xl:block">
+        <div className="hidden shrink-0 md:block">
           <Button href={consultationCta.href} arrow>
             {consultationCta.label}
           </Button>
@@ -90,7 +90,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full text-teal hover:bg-beige xl:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full text-teal hover:bg-beige md:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen(true)}
@@ -213,7 +213,7 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
 
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 80rem)");
+    const desktop = window.matchMedia("(min-width: 48rem)");
     const onResize = () => {
       if (desktop.matches) onClose();
     };
@@ -249,7 +249,7 @@ function MobileNav({ open, onClose, pathname }: { open: boolean; onClose: () => 
   }, [open, onClose]);
 
   return (
-    <div className={`fixed inset-0 z-50 xl:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`fixed inset-0 z-50 md:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
       <div
         className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={onClose}
